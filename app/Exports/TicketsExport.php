@@ -14,9 +14,25 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Events\AfterSheet;
 
-class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithStyles, WithColumnWidths, WithTitle, WithColumnFormatting
+class TicketsExport implements FromCollection, WithHeadings, WithEvents, WithMapping, WithStyles, WithColumnWidths, WithTitle, WithColumnFormatting
+
 {
+    public function registerEvents(): array
+    {
+        return [
+            // Event ini akan berjalan setelah sheet selesai dibuat
+            AfterSheet::class => function(AfterSheet $event) {
+                // Lakukan freeze di sel G2
+                // Ini akan membekukan baris 1 dan kolom A-F
+                $event->sheet->getDelegate()->freezePane('D2');
+            },
+        ];
+    }
+
+
     public function collection()
     {
         return Ticket::with('pic')->get();
@@ -24,7 +40,7 @@ class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithSt
 
     public function headings(): array
     {
-        // Mengembalikan format header asli Anda
+        // PERBAIKAN: Menghapus 'No' dan 'ID'
         return [
             'Requestor', 'Key', 'Site ID', 'TP ID', 'Site Name', 'TP Name', 'Activity',
             'New/Extend', 'CAF Permit Lama', 'Subcont', 'PIC',
@@ -42,7 +58,7 @@ class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithSt
             return Date::PHPToExcel($date);
         };
 
-        // Mengembalikan format mapping sesuai permintaan Anda
+        // PERBAIKAN: Menghapus nomor urut dan ID tiket
         return [
             'Kevin',
             '',
@@ -54,7 +70,7 @@ class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithSt
             $ticket->new_extend,
             $ticket->caf_permit_lama,
             $ticket->subcont,
-            '', // <-- Kolom PIC di tengah dikosongkan sesuai permintaan
+            '',
             $formatDate($ticket->request_date),
             $formatDate($ticket->plan_date),
             $formatDate($ticket->release_date),
@@ -64,15 +80,15 @@ class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithSt
             $ticket->status_permit,
             $ticket->remarks,
             $ticket->link_file,
-            $ticket->pic->name ?? 'N/A', // <-- Data Nama PIC diisi di sini
-            $ticket->pic->phone ?? 'N/A', // <-- Data No HP PIC diisi di sini
-            'N/A', // Kolom No ID PIC tidak ada di database
+            $ticket->pic->name ?? 'N/A',
+            $ticket->pic->phone_number ?? 'N/A',
+            $ticket->pic->pic_id_number ?? 'N/A',
         ];
     }
     
     public function columnFormats(): array
     {
-        // Mengembalikan format kolom asli Anda
+        // PERBAIKAN: Mengembalikan format kolom ke format semula
         return [
             'L' => 'dd-mmm-yy', 'M' => 'dd-mmm-yy', 'N' => 'dd-mmm-yy',
             'O' => 'dd-mmm-yy', 'P' => 'dd-mmm-yy',
@@ -82,12 +98,12 @@ class TicketsExport implements FromCollection, WithHeadings, WithMapping, WithSt
 
     public function columnWidths(): array
     {
-        // Mengembalikan lebar kolom asli Anda
+        // PERBAIKAN: Mengembalikan lebar kolom ke format semula
         return [
             'A' => 15, 'B' => 5, 'C' => 23, 'D' => 14, 'E' => 30, 'F' => 44,
             'G' => 11, 'H' => 10, 'I' => 5, 'J' => 5, 'K' => 20,
-            'L' => 15, 'M' => 15, 'N' => 15, 'O' => 15, 'P' => 15,
-            'Q' => 35, 'R' => 13, 'S' => 20, 'T' => 7, 'U' => 20,
+            'L' => 11, 'M' => 11, 'N' => 11, 'O' => 11, 'P' => 11,
+            'Q' => 25, 'R' => 10, 'S' => 15, 'T' => 7, 'U' => 25,
             'V' => 20, 'W' => 20,
         ];
     }

@@ -16,7 +16,9 @@ class Pic extends Model
      */
     protected $fillable = [
         'name',
-        'phone', // <-- Daftarkan kolom 'phone'
+        'phone_number',  // PERBAIKAN: 'phone' diubah menjadi 'phone_number'
+        'pic_id_number', // PERBAIKAN: Menambahkan 'pic_id_number'
+        'partner_id',
     ];
 
     /**

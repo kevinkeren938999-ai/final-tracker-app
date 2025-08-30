@@ -8,6 +8,8 @@
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body id="page-top">
     <div id="wrapper">
@@ -40,6 +42,12 @@
                     <span>Tiket Waiting</span>
                 </a>
             </li>
+            <li class="nav-item">
+    <a class="nav-link" href="{{ route('tasks.index') }}">
+        <i class="nav-icon fas fa-tasks"></i>
+        <p>Task</p>
+    </a>
+</li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('pics.index') }}">
                     <i class="fas fa-fw fa-users"></i>
@@ -84,5 +92,8 @@
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
     <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+        
+    @stack('scripts')
 </body>
 </html>
